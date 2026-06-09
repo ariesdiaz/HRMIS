@@ -1,7 +1,7 @@
 
 "use client";
 
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { Search, Bell, HelpCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="flex min-h-screen w-full bg-background">
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
-          <header className="h-16 border-b bg-white flex items-center justify-between px-6 sticky top-0 z-40">
+          <header className="h-16 border-b bg-white flex items-center gap-4 px-6 sticky top-0 z-40">
+            <SidebarTrigger className="text-primary hover:bg-slate-100" />
             <div className="flex-1 max-w-xl">
               <div className="relative">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />

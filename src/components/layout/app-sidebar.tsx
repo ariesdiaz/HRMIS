@@ -34,7 +34,6 @@ import {
   SidebarMenuSubItem,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -95,7 +94,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-      <SidebarHeader className="h-16 flex items-center justify-between px-4">
+      <SidebarHeader className="h-16 flex items-center px-4">
         <div className="flex items-center gap-3">
           <div className="bg-accent p-2 rounded-lg text-white">
             <ShieldCheck size={20} />
@@ -104,7 +103,6 @@ export function AppSidebar() {
             GHRMIS Prime
           </span>
         </div>
-        <SidebarTrigger className="text-white hover:bg-sidebar-accent" />
       </SidebarHeader>
       
       <SidebarContent className="px-2">
