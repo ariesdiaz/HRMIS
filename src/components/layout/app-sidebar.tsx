@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -24,7 +23,8 @@ import {
   Settings2,
   Inbox,
   GitBranch,
-  Activity
+  Activity,
+  Network
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -51,6 +51,7 @@ const navItems = [
   { title: "Dashboard", icon: LayoutDashboard, url: "/dashboard" },
   { title: "Personnel Master", icon: Users, url: "/employees" },
   { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
+  { title: "Organization", icon: Network, url: "/organization" },
   { title: "Reports", icon: FileText, url: "/reports" },
   { title: "Analytics", icon: BarChart3, url: "/analytics" },
 ];
