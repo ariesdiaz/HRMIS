@@ -6,17 +6,17 @@ import { EmployeeService } from "@/services/employee.service";
 import { EmployeeProfileService } from "@/services/employee-profile.service";
 import { Employee } from "@/types/employee.types";
 import { EmployeeProfile } from "@/types/employee-profile.types";
-import { PageHeader } from "@/components/ui-custom/page-header";
 import { ProfileHeader } from "@/components/employees/profile-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Printer, FileText, ChevronLeft, LayoutGrid, FileSearch, UserCircle, Briefcase, GraduationCap, FolderOpen, LineChart, Clock, ShieldCheck, Stethoscope, Award, Scale } from "lucide-react";
+import { Printer, ChevronLeft, UserCircle, Briefcase, GraduationCap, FolderOpen, LineChart, Clock, ShieldCheck, Stethoscope, Award, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { Digital201Folder } from "@/components/documents/digital-201-folder";
 import { PersonalInfoForm } from "@/components/employees/profile/personal-info-form";
 import { ProfileCompletionBar } from "@/components/employees/profile/profile-completion-bar";
+import { EmploymentTabContent } from "@/components/employment/employment-tab-content";
 
 export default function EmployeeProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -68,7 +68,6 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
     { value: 'personal', label: 'Personal Info', icon: UserCircle },
     { value: 'employment', label: 'Employment', icon: Briefcase },
     { value: 'digital-201', label: 'Digital 201 Folder', icon: FolderOpen },
-    { value: 'family', label: 'Family & Family', icon: LayoutGrid },
     { value: 'education', label: 'Education', icon: GraduationCap },
     { value: 'performance', label: 'Performance', icon: LineChart },
     { value: 'leave', label: 'Leave Records', icon: Clock },
@@ -89,7 +88,6 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
 
       <ProfileHeader employee={employee} />
 
-      {/* Profile Health Bar */}
       <ProfileCompletionBar percentage={profile?.completionPercentage || 0} />
 
       <Tabs defaultValue="personal" className="w-full">
@@ -115,11 +113,15 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
           {profile ? <PersonalInfoForm profile={profile} /> : <div className="p-20 text-center text-slate-400">Profile data missing in registry.</div>}
         </TabsContent>
 
+        <TabsContent value="employment" className="focus-visible:outline-none focus-visible:ring-0">
+          <EmploymentTabContent employeeId={employee.id} />
+        </TabsContent>
+
         <TabsContent value="digital-201" className="focus-visible:outline-none focus-visible:ring-0">
           <Digital201Folder employeeId={employee.id} />
         </TabsContent>
 
-        {tabItems.filter(t => !['personal', 'digital-201'].includes(t.value)).map(tab => (
+        {tabItems.filter(t => !['personal', 'employment', 'digital-201'].includes(t.value)).map(tab => (
           <TabsContent key={tab.value} value={tab.value} className="focus-visible:outline-none focus-visible:ring-0">
             <Card className="border-slate-200/60 shadow-lg min-h-[500px]">
               <CardContent className="p-12 text-center flex flex-col items-center justify-center min-h-[400px]">
