@@ -17,6 +17,7 @@ import { Digital201Folder } from "@/components/documents/digital-201-folder";
 import { PersonalInfoForm } from "@/components/employees/profile/personal-info-form";
 import { ProfileCompletionBar } from "@/components/employees/profile/profile-completion-bar";
 import { EmploymentTabContent } from "@/components/employment/employment-tab-content";
+import { QualificationsTabContent } from "@/components/qualifications/qualifications-tab-content";
 
 export default function EmployeeProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -67,9 +68,8 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
   const tabItems = [
     { value: 'personal', label: 'Personal Info', icon: UserCircle },
     { value: 'employment', label: 'Employment', icon: Briefcase },
+    { value: 'qualifications', label: 'Qualifications', icon: GraduationCap },
     { value: 'digital-201', label: 'Digital 201 Folder', icon: FolderOpen },
-    { value: 'education', label: 'Education', icon: GraduationCap },
-    { value: 'performance', label: 'Performance', icon: LineChart },
     { value: 'leave', label: 'Leave Records', icon: Clock },
     { value: 'medical', label: 'Medical', icon: Stethoscope },
     { value: 'awards', label: 'Awards', icon: Award },
@@ -117,11 +117,15 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
           <EmploymentTabContent employeeId={employee.id} />
         </TabsContent>
 
+        <TabsContent value="qualifications" className="focus-visible:outline-none focus-visible:ring-0">
+          <QualificationsTabContent employeeId={employee.id} />
+        </TabsContent>
+
         <TabsContent value="digital-201" className="focus-visible:outline-none focus-visible:ring-0">
           <Digital201Folder employeeId={employee.id} />
         </TabsContent>
 
-        {tabItems.filter(t => !['personal', 'employment', 'digital-201'].includes(t.value)).map(tab => (
+        {tabItems.filter(t => !['personal', 'employment', 'qualifications', 'digital-201'].includes(t.value)).map(tab => (
           <TabsContent key={tab.value} value={tab.value} className="focus-visible:outline-none focus-visible:ring-0">
             <Card className="border-slate-200/60 shadow-lg min-h-[500px]">
               <CardContent className="p-12 text-center flex flex-col items-center justify-center min-h-[400px]">
