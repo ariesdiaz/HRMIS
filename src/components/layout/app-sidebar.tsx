@@ -1,38 +1,9 @@
-
 "use client";
 
 import * as React from "react";
-import {
-  LayoutDashboard,
-  Users,
-  FolderOpen,
-  FileText,
-  BarChart3,
-  ShieldCheck,
-  Settings,
-  Info,
-  ChevronRight,
-  LogOut,
-  History,
-  Briefcase,
-  Database,
-  Building,
-  GraduationCap,
-  Award,
-  Stethoscope,
-  MapPin,
-  Settings2,
-  Inbox,
-  GitBranch,
-  Activity,
-  Network,
-  Zap,
-  TrendingUp,
-  Target,
-  FileBarChart
-} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRight, LogOut, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Sidebar,
@@ -48,47 +19,69 @@ import {
   SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Badge } from "@/components/ui/badge";
-
-const navItems = [
-  { title: "Dashboard", icon: LayoutDashboard, url: "/dashboard" },
-  { title: "Personnel Master", icon: Users, url: "/employees" },
-  { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
-  { title: "Organization", icon: Network, url: "/organization" },
-  { title: "Performance (SPMS)", icon: Target, url: "/performance" },
-  { title: "Talent & Career", icon: TrendingUp, url: "/talent" },
-  { title: "Leave & Benefits", icon: History, url: "/leaves" },
-  { title: "Intelligence & Reports", icon: FileBarChart, url: "/reports" },
-  { title: "Maturity Analytics", icon: BarChart3, url: "/analytics" },
-];
-
-const intelligenceItems = [
-  { title: "Compliance Hub", icon: ShieldCheck, url: "/compliance" },
-  { title: "Rule Orchestration", icon: Zap, url: "/rules" },
-  { title: "My Task Queue", icon: Inbox, url: "/tasks" },
-  { title: "Audit Trail", icon: Activity, url: "/audit" },
-];
-
-const masterDataItems = [
-  { title: "Offices & Structure", icon: Building, url: "/master-data/offices" },
-  { title: "Employment Types", icon: Briefcase, url: "/master-data/employment-types" },
-  { title: "Document Categories", icon: FolderOpen, url: "/master-data/document-categories" },
-  { title: "Education Levels", icon: GraduationCap, url: "/master-data/education-levels" },
-  { title: "Awards & Recognition", icon: Award, url: "/master-data/award-types" },
-  { title: "Medical Types", icon: Stethoscope, url: "/master-data/medical-types" },
-  { title: "Location Management", icon: MapPin, url: "/master-data/locations" },
-];
-
-const adminItems = [
-  { title: "User Management", icon: Users, url: "/users" },
-  { title: "System Settings", icon: Settings2, url: "/settings" },
-  { title: "About System", icon: Info, url: "/about" },
-];
+import { useAuth } from "@/contexts/auth-context";
+import { NavigationService, NavItem } from "@/services/navigation.service";
+import { AppConfig } from "@/config/app.config";
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { user } = useAuth();
+  
+  const mainNav = NavigationService.filterByRole(NavigationService.getMainNavigation(), user?.role);
+  const intelNav = NavigationService.filterByRole(NavigationService.getIntelligenceNavigation(), user?.role);
+  const masterNav = NavigationService.filterByRole(NavigationService.getMasterDataNavigation(), user?.role);
+  const adminNav = NavigationService.filterByRole(NavigationService.getAdminNavigation(), user?.role);
+
+  const renderMenuItem = (item: NavItem) => (
+    <SidebarMenuItem key={item.title}>
+      {item.items ? (
+        <Collapsible className="group/collapsible">
+          <CollapsibleTrigger asChild>
+            <SidebarMenuButton tooltip={item.title} className="text-white/70 hover:text-white hover:bg-sidebar-accent mb-1">
+              <item.icon className="h-4 w-4" />
+              <span>{item.title}</span>
+              <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+            </SidebarMenuButton>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <SidebarMenuSub className="border-l border-white/10 ml-4 pl-2 space-y-1 mt-1">
+              {item.items.map((sub) => (
+                <SidebarMenuSubItem key={sub.title}>
+                  <SidebarMenuSubButton asChild isActive={pathname === sub.url}>
+                    <Link href={sub.url} className="text-white/50 hover:text-white text-xs">
+                      {sub.title}
+                    </Link>
+                  </SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+              ))}
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </Collapsible>
+      ) : (
+        <SidebarMenuButton
+          asChild
+          isActive={pathname === item.url}
+          tooltip={item.title}
+          className={cn(
+            "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
+            pathname === item.url && "bg-sidebar-accent text-white font-semibold"
+          )}
+        >
+          <Link href={item.url}>
+            <item.icon className="h-4 w-4" />
+            <span>{item.title}</span>
+            {item.title === "My Task Queue" && (
+               <Badge className="ml-auto bg-primary text-white text-[9px] h-4 min-w-[16px] px-1 group-data-[collapsible=icon]:hidden">
+                  4
+               </Badge>
+            )}
+          </Link>
+        </SidebarMenuButton>
+      )}
+    </SidebarMenuItem>
+  );
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
@@ -99,7 +92,7 @@ export function AppSidebar() {
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="font-headline font-bold text-sm text-white leading-tight">
-              GHRMIS Prime
+              {AppConfig.name}
             </span>
             <span className="text-[10px] text-white/60 font-medium uppercase tracking-tighter">
               Institutional Suite
@@ -111,118 +104,39 @@ export function AppSidebar() {
       <SidebarContent className="px-3">
         <SidebarGroup>
           <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            Main Navigation
+            Operations
           </SidebarGroupLabel>
           <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.url}
-                  tooltip={item.title}
-                  className={cn(
-                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
-                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
-                  )}
-                >
-                  <Link href={item.url}>
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.title}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        {/* Intelligence & Rules Section */}
-        <SidebarGroup className="mt-4">
-          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            Intelligence & Tasks
-          </SidebarGroupLabel>
-          <SidebarMenu>
-            {intelligenceItems.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.url}
-                  tooltip={item.title}
-                  className={cn(
-                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
-                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
-                  )}
-                >
-                  <Link href={item.url}>
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.title}</span>
-                    {item.title === "My Task Queue" && (
-                       <Badge className="ml-auto bg-primary text-white text-[9px] h-4 min-w-[16px] px-1 group-data-[collapsible=icon]:hidden">
-                          4
-                       </Badge>
-                    )}
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        {/* Master Data Section */}
-        <SidebarGroup className="mt-4">
-          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            Data Repository
-          </SidebarGroupLabel>
-          <SidebarMenu>
-            <Collapsible className="group/collapsible">
-              <SidebarMenuItem>
-                <CollapsibleTrigger asChild>
-                  <SidebarMenuButton tooltip="Master Data" className="text-white/70 hover:text-white hover:bg-sidebar-accent mb-1">
-                    <Database className="h-4 w-4" />
-                    <span>Master Data</span>
-                    <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                  </SidebarMenuButton>
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <SidebarMenuSub className="border-l border-white/10 ml-4 pl-2 space-y-1 mt-1">
-                    {masterDataItems.map((sub) => (
-                      <SidebarMenuSubItem key={sub.title}>
-                        <SidebarMenuSubButton asChild isActive={pathname === sub.url}>
-                          <Link href={sub.url} className="text-white/50 hover:text-white text-xs">
-                            {sub.title}
-                          </Link>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                </CollapsibleContent>
-              </SidebarMenuItem>
-            </Collapsible>
+            {mainNav.map(renderMenuItem)}
           </SidebarMenu>
         </SidebarGroup>
 
         <SidebarGroup className="mt-4">
           <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            Administrative
+            Intelligence
           </SidebarGroupLabel>
           <SidebarMenu>
-            {adminItems.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.url}
-                  tooltip={item.title}
-                  className={cn(
-                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
-                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
-                  )}
-                >
-                  <Link href={item.url}>
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.title}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
+            {intelNav.map(renderMenuItem)}
+          </SidebarMenu>
+        </SidebarGroup>
+
+        {masterNav.length > 0 && (
+          <SidebarGroup className="mt-4">
+            <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
+              Registry
+            </SidebarGroupLabel>
+            <SidebarMenu>
+              {masterNav.map(renderMenuItem)}
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
+
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
+            System
+          </SidebarGroupLabel>
+          <SidebarMenu>
+            {adminNav.map(renderMenuItem)}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
