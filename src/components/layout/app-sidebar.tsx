@@ -28,7 +28,8 @@ import {
   Network,
   Zap,
   TrendingUp,
-  Target
+  Target,
+  FileBarChart
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -59,8 +60,8 @@ const navItems = [
   { title: "Performance (SPMS)", icon: Target, url: "/performance" },
   { title: "Talent & Career", icon: TrendingUp, url: "/talent" },
   { title: "Leave & Benefits", icon: History, url: "/leaves" },
-  { title: "Reports", icon: FileText, url: "/reports" },
-  { title: "Analytics", icon: BarChart3, url: "/analytics" },
+  { title: "Intelligence & Reports", icon: FileBarChart, url: "/reports" },
+  { title: "Maturity Analytics", icon: BarChart3, url: "/analytics" },
 ];
 
 const intelligenceItems = [
