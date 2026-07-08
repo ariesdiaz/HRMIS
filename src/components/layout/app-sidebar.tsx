@@ -21,7 +21,10 @@ import {
   Award,
   Stethoscope,
   MapPin,
-  Settings2
+  Settings2,
+  Inbox,
+  GitBranch,
+  Activity
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,6 +52,12 @@ const navItems = [
   { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
   { title: "Reports", icon: FileText, url: "/reports" },
   { title: "Analytics", icon: BarChart3, url: "/analytics" },
+];
+
+const workflowItems = [
+  { title: "My Task Queue", icon: Inbox, url: "/tasks" },
+  { title: "Active Workflows", icon: GitBranch, url: "/workflow" },
+  { title: "Audit Trail", icon: Activity, url: "/audit" },
 ];
 
 const masterDataItems = [
@@ -108,6 +117,38 @@ export function AppSidebar() {
                   <Link href={item.url}>
                     <item.icon className="h-4 w-4" />
                     <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+
+        {/* Workflow & Tasks Section */}
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
+            Automation & Tasks
+          </SidebarGroupLabel>
+          <SidebarMenu>
+            {workflowItems.map((item) => (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === item.url}
+                  tooltip={item.title}
+                  className={cn(
+                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
+                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
+                  )}
+                >
+                  <Link href={item.url}>
+                    <item.icon className="h-4 w-4" />
+                    <span>{item.title}</span>
+                    {item.title === "My Task Queue" && (
+                       <Badge className="ml-auto bg-primary text-white text-[9px] h-4 min-w-[16px] px-1 group-data-[collapsible=icon]:hidden">
+                          4
+                       </Badge>
+                    )}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

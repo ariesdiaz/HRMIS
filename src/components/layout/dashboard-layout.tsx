@@ -45,10 +45,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
               <div className="flex items-center gap-2 md:gap-4">
                 <div className="flex items-center gap-1">
-                  <Button variant="ghost" size="icon" className="text-slate-500 relative">
-                    <Bell size={18} />
-                    <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-white"></span>
-                  </Button>
+                  <Link href="/tasks">
+                    <Button variant="ghost" size="icon" className="text-slate-500 relative">
+                      <Bell size={18} />
+                      <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-destructive rounded-full border-2 border-white flex items-center justify-center">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75"></span>
+                      </span>
+                    </Button>
+                  </Link>
                   <Button variant="ghost" size="icon" className="text-slate-500 hidden sm:flex">
                     <Moon size={18} />
                   </Button>
@@ -88,8 +92,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                         <Key className="mr-2 h-4 w-4" /> Change Password
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer">
-                      <History className="mr-2 h-4 w-4" /> Activity Logs
+                    <DropdownMenuItem asChild>
+                      <Link href="/audit" className="cursor-pointer flex items-center">
+                        <History className="mr-2 h-4 w-4" /> Activity Logs
+                      </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={logout} className="text-destructive cursor-pointer">
