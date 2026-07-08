@@ -26,7 +26,9 @@ import {
   GitBranch,
   Activity,
   Network,
-  Zap
+  Zap,
+  TrendingUp,
+  Target
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -54,6 +56,8 @@ const navItems = [
   { title: "Personnel Master", icon: Users, url: "/employees" },
   { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
   { title: "Organization", icon: Network, url: "/organization" },
+  { title: "Performance (SPMS)", icon: Target, url: "/performance" },
+  { title: "Talent & Career", icon: TrendingUp, url: "/talent" },
   { title: "Leave & Benefits", icon: History, url: "/leaves" },
   { title: "Reports", icon: FileText, url: "/reports" },
   { title: "Analytics", icon: BarChart3, url: "/analytics" },
