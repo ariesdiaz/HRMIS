@@ -1,52 +1,56 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/ui-custom/page-header";
-import { Button } from "@/components/ui/button";
-import { Plus, Download, Search, Filter } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { EmployeeListToolbar } from "@/components/employees/employee-list-toolbar";
+import { EmployeeTable } from "@/components/employees/employee-table";
+import { EmployeeService } from "@/services/employee.service";
+import { Employee, EmployeeFilter } from "@/types/employee.types";
+import { useToast } from "@/hooks/use-toast";
+import { AddEmployeeDialog } from "@/components/employees/add-employee-dialog";
 
 export default function EmployeesPage() {
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [filters, setFilters] = useState<EmployeeFilter>({});
+  const { toast } = useToast();
+
+  const loadEmployees = async () => {
+    setIsLoading(true);
+    try {
+      const data = await EmployeeService.search(filters);
+      setEmployees(data);
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to load employees.", variant: "destructive" });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadEmployees();
+  }, [filters]);
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <PageHeader 
-        title="Personnel Management" 
-        subtitle="Manage employee masterfiles and service records."
-        actions={
-          <>
-            <Button variant="outline" size="sm" className="h-9">
-              <Download className="mr-2 h-4 w-4" /> Export CSV
-            </Button>
-            <Button className="h-9 bg-primary">
-              <Plus className="mr-2 h-4 w-4" /> New Employee
-            </Button>
-          </>
-        }
+        title="Personnel Directory" 
+        subtitle="Manage institutional human resources and 201 records."
+        actions={<AddEmployeeDialog onComplete={loadEmployees} />}
       />
 
-      <Card className="border-slate-200/60 shadow-sm">
-        <div className="p-4 border-b bg-slate-50/30 flex flex-col md:flex-row gap-4 items-center justify-between">
-          <div className="relative w-full md:w-96">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-            <Input placeholder="Search by name, ID, or position..." className="pl-10 h-10" />
-          </div>
-          <Button variant="outline" size="sm" className="h-10 px-6">
-            <Filter className="mr-2 h-4 w-4" /> Advanced Filter
-          </Button>
-        </div>
-        <CardContent className="p-0">
-          <div className="h-[400px] flex flex-col items-center justify-center text-center p-12">
-            <div className="bg-slate-100 p-4 rounded-full mb-4">
-              <Search className="h-8 w-8 text-slate-400" />
-            </div>
-            <h3 className="font-bold text-slate-900">Enterprise Data Table Placeholder</h3>
-            <p className="text-slate-500 text-sm max-w-sm mt-1">
-              Connect a data source to populate the employee listing.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <EmployeeListToolbar 
+        onSearch={(q) => setFilters(prev => ({ ...prev, query: q }))} 
+        onFilterChange={(f) => setFilters(prev => ({ ...prev, ...f }))}
+      />
+
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <EmployeeTable 
+          employees={employees} 
+          isLoading={isLoading} 
+        />
+      </div>
     </div>
   );
 }
