@@ -7,6 +7,7 @@ import { Upload, FolderPlus, Search, Filter, ShieldCheck, FileText, LayoutGrid, 
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Link from "next/link";
 
 export default function DocumentsPage() {
   return (

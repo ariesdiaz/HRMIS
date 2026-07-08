@@ -136,7 +136,7 @@ export default function LoginPage() {
                 </p>
               </div>
             </CardFooter>
-          </form> Card
+          </form>
         </Card>
 
         <div className="flex items-center justify-center gap-8 opacity-40 grayscale pointer-events-none">
