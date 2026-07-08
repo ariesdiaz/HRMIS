@@ -10,24 +10,17 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
   User, 
-  Mail, 
   Phone, 
   MapPin, 
-  Briefcase, 
   ShieldCheck, 
   Save, 
   History,
   Calendar,
   Baby,
   Flag,
-  Heart,
-  Droplets,
-  Ruler,
-  Weight
+  Droplets
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { EmployeeProfileService } from '@/services/employee-profile.service';
-import { LookupService } from '@/services/lookup.service';
 
 interface PersonalInfoFormProps {
   profile: EmployeeProfile;
@@ -40,8 +33,29 @@ export function PersonalInfoForm({ profile }: PersonalInfoFormProps) {
   const age = EmployeeProfileService.calculateAge(formData.birthDate);
   const daysToBday = EmployeeProfileService.getDaysToBirthday(formData.birthDate);
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      permanentAddress: {
+        ...prev.permanentAddress,
+        [name]: value
+      }
+    }));
+  };
+
   const handleSave = async () => {
     setIsSaving(true);
+    // Mock save operation
     await new Promise(r => setTimeout(r, 1000));
     setIsSaving(false);
   };
@@ -127,11 +141,20 @@ export function PersonalInfoForm({ profile }: PersonalInfoFormProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Title</Label>
-                  <Input value={formData.title || ''} placeholder="e.g. Atty., Engr., Dr." className="h-10" />
+                  <Input 
+                    name="title"
+                    value={formData.title || ''} 
+                    onChange={handleInputChange}
+                    placeholder="e.g. Atty., Engr., Dr." 
+                    className="h-10" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Sex</Label>
-                  <Select value={formData.sex}>
+                  <Select 
+                    value={formData.sex}
+                    onValueChange={(val) => handleSelectChange('sex', val)}
+                  >
                     <SelectTrigger className="h-10"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Male">Male</SelectItem>
@@ -143,20 +166,41 @@ export function PersonalInfoForm({ profile }: PersonalInfoFormProps) {
                   <Label className="text-xs font-bold uppercase text-slate-500">Birth Date</Label>
                   <div className="relative">
                     <Calendar className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-                    <Input type="date" value={formData.birthDate} className="pl-10 h-10" />
+                    <Input 
+                      name="birthDate"
+                      type="date" 
+                      value={formData.birthDate} 
+                      onChange={handleInputChange}
+                      className="pl-10 h-10" 
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Birth Place</Label>
-                  <Input value={formData.birthPlace} className="h-10" />
+                  <Input 
+                    name="birthPlace"
+                    value={formData.birthPlace} 
+                    onChange={handleInputChange}
+                    className="h-10" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Religion</Label>
-                  <Input value={formData.religion} className="h-10" />
+                  <Input 
+                    name="religion"
+                    value={formData.religion} 
+                    onChange={handleInputChange}
+                    className="h-10" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Nationality</Label>
-                  <Input value={formData.nationality} className="h-10" />
+                  <Input 
+                    name="nationality"
+                    value={formData.nationality} 
+                    onChange={handleInputChange}
+                    className="h-10" 
+                  />
                 </div>
               </div>
             </CardContent>
@@ -179,17 +223,32 @@ export function PersonalInfoForm({ profile }: PersonalInfoFormProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Mobile Number</Label>
-                  <Input value={formData.mobileNumber} className="h-10" />
+                  <Input 
+                    name="mobileNumber"
+                    value={formData.mobileNumber} 
+                    onChange={handleInputChange}
+                    className="h-10" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-slate-500">Government Email</Label>
-                  <Input value={formData.governmentEmail} className="h-10 font-medium text-primary" />
+                  <Input 
+                    name="governmentEmail"
+                    value={formData.governmentEmail} 
+                    onChange={handleInputChange}
+                    className="h-10 font-medium text-primary" 
+                  />
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <Label className="text-xs font-bold uppercase text-slate-500">Permanent Address</Label>
+                  <Label className="text-xs font-bold uppercase text-slate-500">Permanent Address (Line 1)</Label>
                   <div className="relative">
                     <MapPin className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-                    <Input value={`${formData.permanentAddress.line1}, ${formData.permanentAddress.barangay}, ${formData.permanentAddress.city}`} className="pl-10 h-10" />
+                    <Input 
+                      name="line1"
+                      value={formData.permanentAddress.line1} 
+                      onChange={handleAddressChange}
+                      className="pl-10 h-10" 
+                    />
                   </div>
                 </div>
               </div>
@@ -203,7 +262,7 @@ export function PersonalInfoForm({ profile }: PersonalInfoFormProps) {
                 <span className="text-[10px] font-bold uppercase tracking-widest">End-to-End Encryption Enabled</span>
              </div>
              <div className="flex gap-3">
-                <Button variant="outline" className="bg-white">Discard Changes</Button>
+                <Button variant="outline" className="bg-white" onClick={() => setFormData(profile)}>Discard Changes</Button>
                 <Button className="bg-primary px-8" onClick={handleSave} disabled={isSaving}>
                   {isSaving ? 'Synchronizing...' : <><Save size={16} className="mr-2" /> Save Profile</>}
                 </Button>

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/auth-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { User, Mail, Shield, Building, Clock, Edit } from "lucide-react";
+import { Mail, Shield, Building, Clock, Edit } from "lucide-react";
 import Link from "next/link";
 
 export default function UserProfilePage() {
