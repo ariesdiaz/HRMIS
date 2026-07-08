@@ -14,7 +14,14 @@ import {
   ChevronRight,
   LogOut,
   History,
-  Briefcase
+  Briefcase,
+  Database,
+  Building,
+  GraduationCap,
+  Award,
+  Stethoscope,
+  MapPin,
+  Settings2
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,58 +36,37 @@ import {
   SidebarMenuItem,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const navItems = [
-  {
-    title: "Dashboard",
-    icon: LayoutDashboard,
-    url: "/dashboard",
-  },
-  {
-    title: "Employees",
-    icon: Users,
-    url: "/employees",
-  },
-  {
-    title: "Digital 201 Folder",
-    icon: FolderOpen,
-    url: "/documents",
-  },
-  {
-    title: "Reports",
-    icon: FileText,
-    url: "/reports",
-  },
-  {
-    title: "Analytics",
-    icon: BarChart3,
-    url: "/analytics",
-  },
+  { title: "Dashboard", icon: LayoutDashboard, url: "/dashboard" },
+  { title: "Personnel Master", icon: Users, url: "/employees" },
+  { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
+  { title: "Reports", icon: FileText, url: "/reports" },
+  { title: "Analytics", icon: BarChart3, url: "/analytics" },
+];
+
+const masterDataItems = [
+  { title: "Offices & Structure", icon: Building, url: "/master-data/offices" },
+  { title: "Employment Types", icon: Briefcase, url: "/master-data/employment-types" },
+  { title: "Document Categories", icon: FolderOpen, url: "/master-data/document-categories" },
+  { title: "Education Levels", icon: GraduationCap, url: "/master-data/education-levels" },
+  { title: "Awards & Recognition", icon: Award, url: "/master-data/award-types" },
+  { title: "Medical Types", icon: Stethoscope, url: "/master-data/medical-types" },
+  { title: "Location Management", icon: MapPin, url: "/master-data/locations" },
 ];
 
 const adminItems = [
-  {
-    title: "User Management",
-    icon: ShieldCheck,
-    url: "/users",
-  },
-  {
-    title: "Settings",
-    icon: Settings,
-    url: "/settings",
-  },
-  {
-    title: "About",
-    icon: Info,
-    url: "/about",
-  },
+  { title: "User Management", icon: ShieldCheck, url: "/users" },
+  { title: "System Settings", icon: Settings2, url: "/settings" },
+  { title: "About System", icon: Info, url: "/about" },
 ];
 
-/**
- * Collapsible Enterprise Sidebar with navigation and user context.
- */
 export function AppSidebar() {
   const pathname = usePathname();
 
@@ -89,14 +75,14 @@ export function AppSidebar() {
       <SidebarHeader className="h-16 flex items-center px-6">
         <div className="flex items-center gap-3">
           <div className="bg-primary-foreground/10 p-2 rounded-lg">
-            <Briefcase className="h-5 w-5 text-white" />
+            <ShieldCheck className="h-5 w-5 text-white" />
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="font-headline font-bold text-sm text-white leading-tight">
-              HR 201 System
+              GHRMIS Prime
             </span>
             <span className="text-[10px] text-white/60 font-medium uppercase tracking-tighter">
-              Enterprise Suite
+              Institutional Suite
             </span>
           </div>
         </div>
@@ -129,9 +115,42 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
 
+        {/* Master Data Section */}
         <SidebarGroup className="mt-4">
           <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            System Admin
+            Data Repository
+          </SidebarGroupLabel>
+          <SidebarMenu>
+            <Collapsible className="group/collapsible">
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton tooltip="Master Data" className="text-white/70 hover:text-white hover:bg-sidebar-accent mb-1">
+                    <Database className="h-4 w-4" />
+                    <span>Master Data</span>
+                    <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub className="border-l border-white/10 ml-4 pl-2 space-y-1 mt-1">
+                    {masterDataItems.map((sub) => (
+                      <SidebarMenuSubItem key={sub.title}>
+                        <SidebarMenuSubButton asChild isActive={pathname === sub.url}>
+                          <Link href={sub.url} className="text-white/50 hover:text-white text-xs">
+                            {sub.title}
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
+            Administrative
           </SidebarGroupLabel>
           <SidebarMenu>
             {adminItems.map((item) => (
@@ -157,22 +176,12 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-4 border-t border-sidebar-border">
-        <div className="flex items-center gap-3 mb-4 group-data-[collapsible=icon]:hidden">
-          <Avatar className="h-9 w-9 border border-white/20">
-            <AvatarImage src="https://picsum.photos/seed/admin/100/100" />
-            <AvatarFallback className="bg-primary text-white">AD</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col overflow-hidden">
-            <span className="text-xs font-semibold text-white truncate">Administrator</span>
-            <span className="text-[10px] text-white/50 truncate">Super User</span>
-          </div>
-        </div>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild className="text-white/60 hover:text-white hover:bg-destructive/10 hover:text-destructive transition-colors">
               <Link href="/login">
                 <LogOut className="h-4 w-4" />
-                <span>Logout</span>
+                <span>Logout Session</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
