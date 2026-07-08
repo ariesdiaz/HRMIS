@@ -13,6 +13,7 @@ export interface OrganizationProfile {
   address: string;
   telephone: string;
   email: string;
+  website?: string;
 }
 
 export interface OrgOffice {
@@ -51,16 +52,22 @@ export interface OrgUnit {
   headName: string;
 }
 
+export type PositionCategory = 'Key_Position' | 'Technical' | 'Administrative' | 'Support';
+
 export interface OrgPosition {
   id: string;
   code: string;
   title: string;
   salaryGrade: number;
-  category: 'Key_Position' | 'Technical' | 'Administrative' | 'Support';
-  employmentType: 'Permanent' | 'Contractual' | 'Casual';
+  category: PositionCategory;
+  employmentType: string;
   reportsToPositionId?: string;
   jobDescription?: string;
+  competencies?: string[];
 }
+
+export type PlantillaStatus = 'Vacant' | 'Occupied' | 'Reserved';
+export type BudgetStatus = 'Funded' | 'Unfunded';
 
 export interface PlantillaPosition {
   id: string;
@@ -68,8 +75,8 @@ export interface PlantillaPosition {
   positionId: string;
   itemNumber: string;
   salaryGrade: number;
-  budgetStatus: 'Funded' | 'Unfunded';
-  occupancyStatus: 'Vacant' | 'Occupied' | 'Reserved';
+  budgetStatus: BudgetStatus;
+  occupancyStatus: PlantillaStatus;
   officeId: string;
   incumbentId?: string; // Employee ID if occupied
 }
@@ -81,4 +88,15 @@ export interface WorkforceStats {
   filledPositions: number;
   vacantPositions: number;
   vacancyRate: number;
+  upcomingRetirements: number;
+  reservedPositions: number;
+}
+
+export interface OrgNode {
+  id: string;
+  name: string;
+  title: string;
+  role: string;
+  children?: OrgNode[];
+  photoUrl?: string;
 }
