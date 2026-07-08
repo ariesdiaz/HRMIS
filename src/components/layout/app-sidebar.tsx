@@ -5,18 +5,16 @@ import * as React from "react";
 import {
   LayoutDashboard,
   Users,
-  Search,
-  LineChart,
-  GraduationCap,
-  Trophy,
-  CalendarDays,
+  FolderOpen,
+  FileText,
+  BarChart3,
   ShieldCheck,
   Settings,
-  LogOut,
+  Info,
   ChevronRight,
-  FileText,
+  LogOut,
   History,
-  Activity
+  Briefcase
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,9 +27,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarGroup,
   SidebarGroupLabel,
 } from "@/components/ui/sidebar";
@@ -44,70 +39,72 @@ const navItems = [
     url: "/dashboard",
   },
   {
-    title: "Employee 201 Files",
+    title: "Employees",
     icon: Users,
     url: "/employees",
-    items: [
-      { title: "Service Records", url: "/employees/records" },
-      { title: "Plantilla Management", url: "/employees/plantilla" },
-    ]
   },
   {
-    title: "Recruitment (RSP)",
-    icon: Search,
-    url: "/recruitment",
+    title: "Digital 201 Folder",
+    icon: FolderOpen,
+    url: "/documents",
   },
   {
-    title: "Performance (SPMS)",
-    icon: LineChart,
-    url: "/performance",
+    title: "Reports",
+    icon: FileText,
+    url: "/reports",
   },
   {
-    title: "Learning & Dev",
-    icon: GraduationCap,
-    url: "/learning",
-  },
-  {
-    title: "Rewards & Recognition",
-    icon: Trophy,
-    url: "/rewards",
-  },
-  {
-    title: "Leave Management",
-    icon: CalendarDays,
-    url: "/leaves",
-  },
-  {
-    title: "Maturity Analytics",
-    icon: ShieldCheck,
+    title: "Analytics",
+    icon: BarChart3,
     url: "/analytics",
-  },
-  {
-    title: "System Audit",
-    icon: Activity,
-    url: "/audit",
   },
 ];
 
+const adminItems = [
+  {
+    title: "User Management",
+    icon: ShieldCheck,
+    url: "/users",
+  },
+  {
+    title: "Settings",
+    icon: Settings,
+    url: "/settings",
+  },
+  {
+    title: "About",
+    icon: Info,
+    url: "/about",
+  },
+];
+
+/**
+ * Collapsible Enterprise Sidebar with navigation and user context.
+ */
 export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-      <SidebarHeader className="h-16 flex items-center px-4">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="h-16 flex items-center px-6">
         <div className="flex items-center gap-3">
-          <div className="bg-accent p-2 rounded-lg text-white">
-            <ShieldCheck size={20} />
+          <div className="bg-primary-foreground/10 p-2 rounded-lg">
+            <Briefcase className="h-5 w-5 text-white" />
           </div>
-          <span className="font-headline font-bold text-lg text-white group-data-[collapsible=icon]:hidden">
-            GHRMIS Prime
-          </span>
+          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+            <span className="font-headline font-bold text-sm text-white leading-tight">
+              HR 201 System
+            </span>
+            <span className="text-[10px] text-white/60 font-medium uppercase tracking-tighter">
+              Enterprise Suite
+            </span>
+          </div>
         </div>
       </SidebarHeader>
       
-      <SidebarContent className="px-2">
+      <SidebarContent className="px-3">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-white/50 px-4 py-2 uppercase text-[10px] tracking-wider">
+          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
             Main Navigation
           </SidebarGroupLabel>
           <SidebarMenu>
@@ -118,28 +115,41 @@ export function AppSidebar() {
                   isActive={pathname === item.url}
                   tooltip={item.title}
                   className={cn(
-                    "text-white/80 hover:text-white hover:bg-sidebar-accent mb-1",
-                    pathname === item.url && "bg-sidebar-accent text-white"
+                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
+                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
                   )}
                 >
                   <Link href={item.url}>
-                    <item.icon className="mr-2 h-4 w-4" />
+                    <item.icon className="h-4 w-4" />
                     <span>{item.title}</span>
                   </Link>
                 </SidebarMenuButton>
-                {item.items && (
-                  <SidebarMenuSub className="border-l border-white/20 ml-6 mt-1 space-y-1">
-                    {item.items.map((sub) => (
-                      <SidebarMenuSubItem key={sub.title}>
-                        <SidebarMenuSubButton asChild isActive={pathname === sub.url}>
-                          <Link href={sub.url} className="text-white/60 hover:text-white">
-                            {sub.title}
-                          </Link>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                )}
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
+            System Admin
+          </SidebarGroupLabel>
+          <SidebarMenu>
+            {adminItems.map((item) => (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === item.url}
+                  tooltip={item.title}
+                  className={cn(
+                    "text-white/70 hover:text-white hover:bg-sidebar-accent transition-all duration-200 mb-1",
+                    pathname === item.url && "bg-sidebar-accent text-white font-semibold"
+                  )}
+                >
+                  <Link href={item.url}>
+                    <item.icon className="h-4 w-4" />
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
@@ -150,18 +160,18 @@ export function AppSidebar() {
         <div className="flex items-center gap-3 mb-4 group-data-[collapsible=icon]:hidden">
           <Avatar className="h-9 w-9 border border-white/20">
             <AvatarImage src="https://picsum.photos/seed/admin/100/100" />
-            <AvatarFallback>HR</AvatarFallback>
+            <AvatarFallback className="bg-primary text-white">AD</AvatarFallback>
           </Avatar>
           <div className="flex flex-col overflow-hidden">
-            <span className="text-xs font-semibold text-white truncate">Juan Dela Cruz</span>
-            <span className="text-[10px] text-white/60 truncate">HR Administrator</span>
+            <span className="text-xs font-semibold text-white truncate">Administrator</span>
+            <span className="text-[10px] text-white/50 truncate">Super User</span>
           </div>
         </div>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild className="text-white/60 hover:text-white hover:bg-sidebar-accent">
+            <SidebarMenuButton asChild className="text-white/60 hover:text-white hover:bg-destructive/10 hover:text-destructive transition-colors">
               <Link href="/login">
-                <LogOut className="mr-2 h-4 w-4" />
+                <LogOut className="h-4 w-4" />
                 <span>Logout</span>
               </Link>
             </SidebarMenuButton>
