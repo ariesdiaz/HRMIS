@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -24,7 +25,8 @@ import {
   Inbox,
   GitBranch,
   Activity,
-  Network
+  Network,
+  Zap
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -52,13 +54,15 @@ const navItems = [
   { title: "Personnel Master", icon: Users, url: "/employees" },
   { title: "Digital 201 Folder", icon: FolderOpen, url: "/documents" },
   { title: "Organization", icon: Network, url: "/organization" },
+  { title: "Leave & Benefits", icon: History, url: "/leaves" },
   { title: "Reports", icon: FileText, url: "/reports" },
   { title: "Analytics", icon: BarChart3, url: "/analytics" },
 ];
 
-const workflowItems = [
+const intelligenceItems = [
+  { title: "Compliance Hub", icon: ShieldCheck, url: "/compliance" },
+  { title: "Rule Orchestration", icon: Zap, url: "/rules" },
   { title: "My Task Queue", icon: Inbox, url: "/tasks" },
-  { title: "Active Workflows", icon: GitBranch, url: "/workflow" },
   { title: "Audit Trail", icon: Activity, url: "/audit" },
 ];
 
@@ -73,7 +77,7 @@ const masterDataItems = [
 ];
 
 const adminItems = [
-  { title: "User Management", icon: ShieldCheck, url: "/users" },
+  { title: "User Management", icon: Users, url: "/users" },
   { title: "System Settings", icon: Settings2, url: "/settings" },
   { title: "About System", icon: Info, url: "/about" },
 ];
@@ -126,13 +130,13 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
 
-        {/* Workflow & Tasks Section */}
+        {/* Intelligence & Rules Section */}
         <SidebarGroup className="mt-4">
           <SidebarGroupLabel className="text-white/40 px-4 py-2 uppercase text-[10px] tracking-widest font-bold">
-            Automation & Tasks
+            Intelligence & Tasks
           </SidebarGroupLabel>
           <SidebarMenu>
-            {workflowItems.map((item) => (
+            {intelligenceItems.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   asChild
